@@ -551,5 +551,33 @@ build();loop();
 .count .hms{font-weight:500!important}
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='3.8';t.textContent='Жирные цифры';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="desk">
+.wrap{display:flex;flex-direction:column}
+.colL,.colR{display:contents}
+.wrap>*{order:20}.wrap>.pill{order:0}
+.heroCard{order:1}.prg{order:2}.rbx{order:3}.sec-status{order:4}.sec-days{order:5}.sec-react{order:6}.sec-upd{order:7}
+.sec>.label:first-child{margin-top:28px}
+@media(min-width:1000px){
+.wrap{max-width:1200px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:28px;row-gap:24px;align-items:start;padding-top:24px}
+.wrap>*{grid-column:1/-1}
+.wrap>.colL{grid-column:1;grid-row:2}.wrap>.colR{grid-column:2;grid-row:2}
+.colL,.colR{display:flex;flex-direction:column;gap:20px;min-width:0}
+.colL>*,.colR>*{margin-top:0!important}
+.wrap>.pill{margin-bottom:0}
+.sec>.label:first-child{margin-top:4px}
+.heroCard{padding:34px 24px 38px}
+.heroCard .htitle{font-size:76px!important}
+.count .bigd{font-size:190px!important}
+.count .hms{font-size:54px!important}
+.cover{height:130px}
+.dots{gap:18px 10px}
+.dot i{width:44px}
+}
+@media(min-width:1400px){.wrap{max-width:1320px}}
+</style>
+<script>{const m={'Статус':'sec-status','14 дней':'sec-days','Реакции':'sec-react','Обновления':'sec-upd'};const W=document.querySelector('.wrap');W.querySelectorAll(':scope>p.label').forEach(l=>{const c=m[l.textContent.trim()];if(!c)return;const w=document.createElement('div');w.className='sec '+c;l.before(w);let n=l;const list=[];while(n&&!(n!==l&&(n.matches('p.label')||n.matches('.foot')||n.matches('.btns')||n.matches('.sheet')))){list.push(n);n=n.nextElementSibling}list.forEach(e=>w.appendChild(e))});
+const L=document.createElement('div'),R=document.createElement('div');L.className='colL';R.className='colR';const pill=W.querySelector(':scope>.pill');pill.after(L);L.after(R);
+['.heroCard','.prg','.sec-status','.sec-react'].forEach(q=>{const e=W.querySelector(':scope>'+q);if(e)L.appendChild(e)});['.rbx','.sec-days','.sec-upd'].forEach(q=>{const e=W.querySelector(':scope>'+q);if(e)R.appendChild(e)})}</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='3.9';t.textContent='Версия для компьютера';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
