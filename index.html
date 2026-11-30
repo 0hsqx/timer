@@ -1105,7 +1105,7 @@ if(box){
 const KEY='tw_spcov',TTL=20*60*1000;let C={};try{C=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 const M=window.__spCov=window.__spCov||{};for(const k in C)if(C[k]&&C[k][0])M[k]=C[k][0];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
-const idOf=a=>{const m=/\/track\/([A-Za-z0-9]{22})/.exec(a.getAttribute('href')||'');return m&&m[1]};
+const idOf=a=>{const m=/\/track\/([A-Za-z0-9]{22})/.exec(a.dataset.href||a.getAttribute('href')||'');return m&&m[1]};
 const apply=(id,u)=>box.querySelectorAll(':scope>a').forEach(a=>{if(idOf(a)!==id)return;const im=a.querySelector('img');if(im&&im.getAttribute('src')!==u){const n=new Image();n.onload=()=>{if(idOf(a)===id){im.classList.remove('noimg');im.src=u}};n.src=u}});
 const inflight={};
 async function check(id){if(inflight[id])return;const c=C[id];if(c&&Date.now()-c[1]<TTL){apply(id,c[0]);return}inflight[id]=1;
@@ -1179,7 +1179,7 @@ function open(a){
  const rk=a.dataset.rk||String([...box.querySelectorAll(':scope>a')].indexOf(a)+1);
  put('.v1',w.none);put('.v2',a.querySelector('.d').textContent?w.dur+' '+a.querySelector('.d').textContent:w.none);put('.v3','#'+rk);put('.v4',w.none);
  const pop=parseInt(a.dataset.pop,10);q('.popw').classList.toggle('has',!isNaN(pop));put('.pk',w.pop);put('.pv',isNaN(pop)?'':pop+'/100');q('.bar i').style.width='0';
- q('.go').href=a.href;put('.gt',w.open);
+ q('.go').href=a.dataset.href||a.href;put('.gt',w.open);
  q('.gr').classList.add('ld');
  sh.classList.add('on');document.documentElement.style.overflow='hidden';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!isNaN(pop))q('.bar i').style.width=pop+'%'}));
@@ -1193,7 +1193,9 @@ function open(a){
   const pc=a.querySelector('.pc');if(pc&&pc.textContent){put('.v1',pc.textContent.split(' · ')[0])}q('.gr').classList.remove('ld')}
 }
 function close(){sh.classList.remove('on');document.documentElement.style.overflow='';cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
-box.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.parentElement!==box||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();open(a)});
+const strip=()=>box.querySelectorAll(':scope>a[href]').forEach(a=>{a.dataset.href=a.getAttribute('href');a.removeAttribute('href');a.removeAttribute('target');a.setAttribute('role','button');a.tabIndex=0});strip();new MutationObserver(strip).observe(box,{subtree:true,attributes:true,attributeFilter:['href']});
+box.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.parentElement!==box)return;e.preventDefault();e.stopPropagation();if((e.ctrlKey||e.metaKey)&&a.dataset.href){window.open(a.dataset.href,'_blank','noopener');return}open(a)},true);
+box.addEventListener('keydown',e=>{const a=e.target.closest('a');if(a&&a.parentElement===box&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(a)}});
 q('.x').addEventListener('click',close);sh.addEventListener('click',e=>{if(e.target===sh)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
 let y0=null;q('.in').addEventListener('touchstart',e=>{y0=q('.in').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
@@ -1202,5 +1204,7 @@ q('.in').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].client
 }
 </script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.0';t.textContent='Карточка трека';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="sptap">.sp>a{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.1';t.textContent='Карточка на телефоне';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
