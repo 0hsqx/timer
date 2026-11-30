@@ -1214,5 +1214,62 @@ q('.in').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].client
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.2';t.textContent='Без статуса';m.textContent='все '+(l.children.length+1)}}</script>
 <style id="noupd">.sec-upd{display:none!important}@media(min-width:1000px){.sec-react{grid-column:1/-1!important}}</style>
+<style id="cmpprof">
+.rbx.cmp{padding:16px!important;background:#050506!important;border-radius:28px!important;box-shadow:0 0 0 1px rgba(var(--tint,255,255,255),.95),0 0 0 6px #000,0 0 0 7px rgba(var(--tint,255,255,255),.45),0 0 28px rgba(var(--tint,255,255,255),.28)!important;margin:7px!important;display:block!important;height:auto!important;min-height:0!important}
+@media(max-width:999px){.rbx.cmp{margin:20px 7px 14px!important}}
+.rbx.cmp>*:not(.cp){display:none!important}
+.rbx.cmp::before,.rbx.cmp::after{display:none!important}
+.cp{display:flex;align-items:center;gap:16px}
+.cprg{position:relative;flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(rgb(var(--tint,255,255,255)) calc(var(--p,0)*1%),rgba(255,255,255,.12) 0);transition:--p 1s}
+.cprg::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#050506}
+.cpava{position:relative;width:74px;height:74px;border-radius:50%;overflow:hidden;background:#111}
+.cpava img{width:100%;height:100%;object-fit:cover;display:block}
+.cprg small{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgb(var(--tint,255,255,255));color:#000;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 0 0 3px #050506}
+.cpb{flex:1;min-width:0}
+.cpn{font-size:22px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpn span{font-size:14px;font-weight:400;color:var(--soft);margin-left:6px}
+.cpm{margin-top:4px;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpm b{color:#fff;font-weight:600}
+.cpbt{display:flex;gap:8px;margin-top:10px}
+.cpbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:transform .15s,background .2s}
+.cpbtn:active{transform:scale(.96)}
+.cpbtn.w{background:#fff;color:#05070f;box-shadow:none}
+.cpbtn img{width:20px;height:20px;border-radius:50%}
+@media(max-width:380px){.cprg{width:76px;height:76px}.cpava{width:64px;height:64px}.cp{gap:12px}.cpn{font-size:19px}.cpm{font-size:13px}.cpbtn{padding:8px 11px;font-size:13px}}
+.cr2{display:contents}
+@media(min-width:1000px){.wrap>.cr2{display:flex;flex-direction:column;gap:20px;grid-column:2;grid-row:2/span 2;min-width:0}.cr2>*{margin:0!important}.cr2>.rbx.cmp{margin:7px!important}.heroCard{grid-row:2!important}.prg{grid-row:3!important}.cr2 .sec-sp,.cr2 .sec-days{grid-row:auto!important;grid-column:auto!important}.cr2 .sec-sp{flex:none}}
+</style>
+<script id="cmpprofjs">
+{
+const r=document.getElementById('rbx');
+if(r&&!r.querySelector('.cp')){
+const q=s=>r.querySelector(s);
+const rl=(q('.rlink')||{}).href||'https://www.roblox.com/users/696070391/profile',tl=(q('.tg')||{}).href||'https://t.me/Tyapkis';
+const tgsrc=(q('.tg img')||{}).src||'';
+const cp=document.createElement('div');cp.className='cp';
+cp.innerHTML='<div class="cprg"><div class="cpava"><img alt=""></div><small id="cpAge"></small></div><div class="cpb"><div class="cpn"><b class="cpnm"></b><span class="cpu"></span></div><div class="cpm" id="cpMeta"></div><div class="cpbt"><a class="cpbtn w" target="_blank" rel="noopener" id="cpR"></a><a class="cpbtn" target="_blank" rel="noopener" id="cpT"><img alt=""><span>TG</span></a></div></div>';
+r.appendChild(cp);r.classList.add('cmp');
+cp.querySelector('#cpR').href=rl;cp.querySelector('#cpT').href=tl;if(tgsrc)cp.querySelector('#cpT img').src=tgsrc;
+const nm=(q('.rname span')||q('.rname')||{}).textContent||'hsqx';cp.querySelector('.cpnm').textContent=nm;cp.querySelector('.cpu').textContent=(q('.ruser')||{}).textContent||'@0hsqx';
+const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
+const pl=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
+const W={ru:{f:['подписчик','подписчика','подписчиков'],d:['друг','друга','друзей'],p:'Профиль'},ua:{f:['підписник','підписники','підписників'],d:['друг','друзі','друзів'],p:'Профіль'},en:{f:['follower','followers','followers'],d:['friend','friends','friends'],p:'Profile'}};
+const num=s=>parseInt(String(s).replace(/\D/g,''),10)||0;
+function upd(){
+ const st=r.querySelectorAll('.stats .stat b'),l=lang(),w=W[l];
+ const f=st[0]?st[0].textContent.trim():'',fd=st[1]?st[1].textContent.trim():'',fn=num(f),dn=num(fd);
+ const fw=l==='en'?(fn===1?w.f[0]:w.f[1]):pl(fn,w.f),dw=l==='en'?(dn===1?w.d[0]:w.d[1]):pl(dn,w.d);
+ const meta=cp.querySelector('#cpMeta');const html='<b></b> '+fw+' · <b></b> '+dw;if(meta.dataset.k!==f+fd+l){meta.innerHTML=html;meta.children[0].textContent=f;meta.children[1].textContent=fd;meta.dataset.k=f+fd+l}
+ const age=(document.getElementById('rbxAge')||{}).textContent||'';const a=cp.querySelector('#cpAge');if(a.textContent!==age)a.textContent=age;
+ const b=cp.querySelector('#cpR');if(b.textContent!==w.p)b.textContent=w.p;
+ const src=(q('.ava img')||{}).src;const im=cp.querySelector('.cpava img');if(src&&im.src!==src)im.src=src;
+ const p=parseFloat(((document.getElementById('pgPct')||{}).textContent||'0').replace(',','.'))||0;cp.querySelector('.cprg').style.setProperty('--p',Math.max(3,Math.min(100,p)));
+}
+upd();setInterval(upd,2000);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lng'))setTimeout(upd,0)});
+const wrap=r.parentElement.closest('.wrap')||document.querySelector('.wrap');
+if(wrap){const c=document.createElement('div');c.className='cr2';r.before(c);c.appendChild(r);const sp=document.querySelector('.sec-sp'),dy=document.querySelector('.sec-days');if(sp)c.appendChild(sp);if(dy)c.appendChild(dy);if(c.parentElement!==wrap)wrap.appendChild(c)}
+}
+}
+</script>
 </body>
 </html>
