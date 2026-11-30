@@ -584,5 +584,18 @@ const L=document.createElement('div'),R=document.createElement('div');L.classNam
 .heroCard .edge{-webkit-clip-path:inset(0 round 32px);clip-path:inset(0 round 32px)}
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.0';t.textContent='Ровные углы рамок';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="plates2">
+.heroCard,.prg,.rbx{background:linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,0) 38%),var(--pb)!important;box-shadow:0 22px 50px rgba(0,0,0,.45)!important}
+.heroCard{--pb:#10131d}.prg{--pb:#0d151d}.rbx{--pb:#14111d}
+.heroCard::before,.prg::before,.rbx::before,.tg::before,.cover i,.cover::after{display:none!important}
+.heroCard::after,.prg::after,.rbx::after{background:rgba(255,255,255,.07)!important}
+.cover{background:linear-gradient(115deg,#3b2b7c 0%,#1f4d86 55%,#56307f 100%)!important}
+.spark,.htitle,.count .bigd,.prg .ttl,.pillg::before{animation:none!important}
+.htitle,.count .bigd,.prg .ttl{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.count .bigd small{-webkit-text-fill-color:var(--soft)}
+.edge{padding:2px}
+.rbx .tg{background:rgba(255,255,255,.04)!important}
+</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.1';t.textContent='Новые плашки';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
