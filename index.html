@@ -1304,5 +1304,49 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .sec>.label:first-child,.wrap>.label{margin-top:6px!important}
 @media(min-width:1000px){.wrap{display:flex!important;flex-direction:column!important;max-width:620px!important;margin-left:auto!important;margin-right:auto!important}.wrap>.cr2,.colL,.colR{display:contents!important}.wrap>*{grid-column:auto!important;grid-row:auto!important}.rbx.cmp{margin:7px!important}}
 </style>
+<style id="framebg">
+/* fix: closed sheet fully hidden (no ghost on small phones / screenshots) */
+.spsh:not(.on){visibility:hidden;transition:background .35s,visibility 0s .45s}
+.spsh.on{visibility:visible;transition:background .35s}
+/* fix: profile card aligned with other cards */
+.rbx.cmp,.cr2>.rbx.cmp,.wrap .rbx.cmp{margin-left:0!important;margin-right:0!important;width:auto!important}
+/* frame backgrounds */
+.heroCard,.prg,.rbx.cmp,.dots,.react,.tools,.wrap>.pill{position:relative;isolation:isolate}
+.heroCard{background:
+  radial-gradient(70% 120% at 0% 0%,rgba(var(--tint,255,255,255),.20),transparent 60%),
+  radial-gradient(60% 90% at 100% 100%,rgba(var(--tint,255,255,255),.08),transparent 70%),
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/11px 11px,
+  rgba(6,6,8,.9)!important}
+.prg{background:
+  repeating-linear-gradient(135deg,rgba(var(--tint,255,255,255),.07) 0 1px,transparent 1px 9px),
+  linear-gradient(90deg,rgba(var(--tint,255,255,255),.14),transparent 70%),
+  rgba(6,6,8,.9)!important}
+.rbx.cmp{background:
+  radial-gradient(45% 130% at 0% 50%,rgba(var(--tint,255,255,255),.18),transparent 70%),
+  linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 14px,
+  rgba(6,6,8,.9)!important}
+.dots{background:
+  linear-gradient(rgba(var(--tint,255,255,255),.06) 1px,transparent 1px) 0 0/16px 16px,
+  linear-gradient(90deg,rgba(var(--tint,255,255,255),.06) 1px,transparent 1px) 0 0/16px 16px,
+  radial-gradient(80% 100% at 50% 0%,rgba(var(--tint,255,255,255),.12),transparent 70%),
+  rgba(6,6,8,.9)!important}
+.react{background:
+  radial-gradient(60% 140% at 100% 0%,rgba(var(--tint,255,255,255),.16),transparent 65%),
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/9px 9px,
+  rgba(6,6,8,.9)!important}
+.tools,.wrap>.pill{background:
+  linear-gradient(90deg,rgba(var(--tint,255,255,255),.13),rgba(var(--tint,255,255,255),.03) 60%,rgba(var(--tint,255,255,255),.10)),
+  rgba(6,6,8,.9)!important}
+.tools{margin-bottom:10px!important}
+/* blueprint corner ticks */
+.heroCard::before,.prg::before,.rbx.cmp::before,.dots::before,.react::before{content:""!important;display:block!important;position:absolute!important;inset:7px!important;pointer-events:none;z-index:-1;border-radius:0!important;opacity:.7!important;
+  background:
+   linear-gradient(rgba(var(--tint,255,255,255),.8),rgba(var(--tint,255,255,255),.8)) 0 0/9px 1px no-repeat,
+   linear-gradient(rgba(var(--tint,255,255,255),.8),rgba(var(--tint,255,255,255),.8)) 0 0/1px 9px no-repeat,
+   linear-gradient(rgba(var(--tint,255,255,255),.8),rgba(var(--tint,255,255,255),.8)) 100% 100%/9px 1px no-repeat,
+   linear-gradient(rgba(var(--tint,255,255,255),.8),rgba(var(--tint,255,255,255),.8)) 100% 100%/1px 9px no-repeat!important;
+  mask:none!important;-webkit-mask:none!important;filter:none!important;animation:none!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;translate:none!important;scale:none!important;rotate:none!important;z-index:-1!important;top:9px!important;left:9px!important;right:9px!important;bottom:9px!important;transform:none!important;box-shadow:none!important;border:0!important}
+html[data-t=white] .heroCard,html[data-t=white] .prg,html[data-t=white] .rbx.cmp,html[data-t=white] .dots,html[data-t=white] .react{background-color:rgba(8,8,9,.92)!important}
+</style>
 </body>
 </html>
