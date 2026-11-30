@@ -579,5 +579,10 @@ build();loop();
 const L=document.createElement('div'),R=document.createElement('div');L.className='colL';R.className='colR';const pill=W.querySelector(':scope>.pill');pill.after(L);L.after(R);
 ['.heroCard','.prg','.sec-status','.sec-react'].forEach(q=>{const e=W.querySelector(':scope>'+q);if(e)L.appendChild(e)});['.rbx','.sec-days','.sec-upd'].forEach(q=>{const e=W.querySelector(':scope>'+q);if(e)R.appendChild(e)})}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='3.9';t.textContent='Версия для компьютера';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="edgefix">
+.edge{-webkit-clip-path:inset(0 round 28px);clip-path:inset(0 round 28px)}
+.heroCard .edge{-webkit-clip-path:inset(0 round 32px);clip-path:inset(0 round 32px)}
+</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.0';t.textContent='Ровные углы рамок';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
