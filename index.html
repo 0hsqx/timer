@@ -632,5 +632,34 @@ body{background:#000}
 .rbx{--e0:#e3ecff;--e1:#3d7bff;--e2:#36c6ff;--e3:#2a2dff}
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.2';t.textContent='Синее затмение';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="desk2">
+@media(min-width:1000px){
+.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;align-items:stretch!important}
+.wrap>.colL,.wrap>.colR{display:contents!important}
+.wrap>.pill{grid-column:1/-1;grid-row:1}
+.heroCard{grid-column:1;grid-row:2;margin:0!important}
+.rbx{grid-column:2;grid-row:2;margin:0!important;display:flex;flex-direction:column}
+.rbx>.rfoot{margin-top:auto!important}
+.prg{grid-column:1;grid-row:3;margin:0!important}
+.sec-days{grid-column:2;grid-row:3}
+.sec-status{grid-column:1/-1;grid-row:4}
+.sec-react{grid-column:1;grid-row:5}
+.sec-upd{grid-column:2;grid-row:5}
+.wrap:not(:has(.sec-react)) .sec-upd{grid-column:1/-1}
+.wrap>.foot,.wrap>.btns,.wrap>.sheet,.wrap>#lockNote{grid-column:1/-1}
+.sec{display:flex;flex-direction:column;margin:0!important}
+.sec>.label:first-child{margin:0 18px 8px!important}
+.sec>.glass,.sec>.chg,.sec>.react{flex:1}
+.sec-days .dots{align-content:center}
+.sec-status .group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec-status .row{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:84px;padding:16px 20px;background-image:none!important;box-shadow:inset -1px 0 0 var(--sep),inset 0 -1px 0 var(--sep)}
+.sec-status .row:nth-child(3n){box-shadow:inset 0 -1px 0 var(--sep)}
+.sec-status .row:nth-child(n+4){box-shadow:inset -1px 0 0 var(--sep)}
+.sec-status .row:nth-child(6){box-shadow:none}
+.sec-status .row>span:first-child{font-size:14px}
+.sec-status .row b,.sec-status .row .tag{text-align:left;font-size:17px}
+}
+</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.3';t.textContent='Исправления для компьютера';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
