@@ -1206,5 +1206,12 @@ q('.in').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].client
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.0';t.textContent='Карточка трека';m.textContent='все '+(l.children.length+1)}}</script>
 <style id="sptap">.sp>a{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}</style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.1';t.textContent='Карточка на телефоне';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="nostatus">
+.sec-status{display:none!important}
+.sp.live{display:flex!important;flex-direction:column!important;align-items:stretch!important;white-space:normal!important;font-weight:inherit!important;gap:6px!important}
+.sp.live .edge i{width:220%!important;height:auto!important;border-radius:0!important;box-shadow:none!important;filter:none!important;animation:edgeSpin 8s linear infinite!important;background:conic-gradient(from 0deg,transparent 0 48%,color-mix(in srgb,var(--e3) 55%,transparent) 58%,var(--e1) 66%,var(--e0) 71%,var(--e2) 77%,color-mix(in srgb,var(--e3) 50%,transparent) 86%,transparent 95%)!important}
+@media(min-width:1000px){.sec-days{grid-column:1!important;grid-row:4!important}.sec-sp{grid-column:2!important;grid-row:3/span 2!important}.sec-react,.sec-upd{grid-row:5!important}}
+</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.2';t.textContent='Без статуса';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
