@@ -1051,7 +1051,7 @@ function render(){
  rows.forEach((a,i)=>a.style.setProperty('--i',i));
  if(animNext){animNext=false;box.classList.remove('anim');void box.offsetWidth;box.classList.add('anim');clearTimeout(box._at);box._at=setTimeout(()=>box.classList.remove('anim'),1200)}
  rows.forEach((a,i)=>{const it=items[i];a.classList.toggle('off',!it);if(!it)return;const t=it.track||{};
-  const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;
+  const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;a.dataset.sid=t.id||'';a.dataset.pop=t.spotifyPopularity!=null?t.spotifyPopularity:'';a.dataset.alb=((t.albums||[])[0]||{}).name||'';a.dataset.ex=t.explicit?'1':'';a.dataset.rk=i+1;
   const img=a.querySelector('img'),src=(window.__spCov||{})[id]||coverOf(t);if(img){img.loading='eager';img.onerror=()=>{img.onerror=null;img.src=BLANK;img.classList.add('noimg')};if(src){if(img.getAttribute('src')!==src){img.classList.remove('noimg');img.src=src}}else{img.src=BLANK;img.classList.add('noimg')}}
   put(a.querySelector('.t b'),t.name||'');
   put(a.querySelector('.t>span'),(t.artists||[]).map(x=>x.name).join(', '));
@@ -1118,5 +1118,89 @@ run();setInterval(run,TTL);document.addEventListener('visibilitychange',()=>{if(
 }
 </script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.9';t.textContent='Свежие обложки';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="spsheet">
+.spsh{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);pointer-events:none;transition:background .35s}
+.spsh.on{background:rgba(0,0,0,.72);pointer-events:auto}
+.spsh .in{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:30px 30px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));color:#fff;background:radial-gradient(90% 60% at 50% 0%,rgba(30,215,96,.28),transparent 70%),radial-gradient(80% 50% at 100% 100%,rgba(20,184,166,.18),transparent 70%),linear-gradient(180deg,#06190e,#020805);box-shadow:0 -10px 60px rgba(30,215,96,.25),inset 0 1px 0 rgba(180,255,215,.18),inset 0 0 0 1px rgba(141,255,189,.16);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.spsh.on .in{transform:none}
+@media(min-width:700px){.spsh{align-items:center}.spsh .in{border-radius:30px;transform:translateY(30px) scale(.94);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .3s}.spsh.on .in{transform:none;opacity:1}}
+.spsh .grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.22);margin:0 auto 14px}
+@media(min-width:700px){.spsh .grab{display:none}}
+.spsh .x{position:absolute;top:12px;right:12px;width:36px!important;height:36px!important;min-width:0!important;padding:0!important;min-height:0!important;border:0;border-radius:50%;cursor:pointer;color:#d6ffe6;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(150,255,200,.18);font-size:20px;line-height:1}
+.spsh .cov{display:block;width:min(62vw,230px);aspect-ratio:1;margin:6px auto 16px;border-radius:22px;object-fit:cover;background:linear-gradient(135deg,#1ed760,#0b5f2e);box-shadow:0 20px 50px -10px rgba(30,215,96,.55),0 0 0 1px rgba(255,255,255,.1);transform:scale(.85);opacity:0;transition:transform .55s cubic-bezier(.2,1.3,.4,1) .08s,opacity .4s .08s}
+.spsh.on .cov{transform:none;opacity:1}
+.spsh h3{margin:0;text-align:center;font-size:24px;font-weight:700;line-height:1.15;text-wrap:balance}
+.spsh .ar{margin:6px 0 2px;text-align:center;color:#a9cdb9;font-size:15px}
+.spsh .al{text-align:center;color:#6f9a83;font-size:13px}
+.spsh .tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.spsh .tags span{font-size:12px;padding:5px 10px;border-radius:999px;color:#d6ffe6;background:rgba(30,215,96,.12);box-shadow:inset 0 0 0 1px rgba(141,255,189,.25)}
+.spsh .tags span:empty{display:none}
+.spsh .gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spsh .gr div{border-radius:18px;padding:13px 14px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(150,255,200,.08);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.spsh.on .gr div{opacity:1;transform:none}
+.spsh.on .gr div:nth-child(1){transition-delay:.12s}.spsh.on .gr div:nth-child(2){transition-delay:.17s}.spsh.on .gr div:nth-child(3){transition-delay:.22s}.spsh.on .gr div:nth-child(4){transition-delay:.27s}
+.spsh .gr small{display:block;color:#8fb5a0;font-size:12px}
+.spsh .gr b{display:block;margin-top:4px;font-size:20px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spsh .gr div:first-child b{color:#1ed760}
+.spsh .pop{margin:12px 2px 4px;font-size:12px;color:#8fb5a0;display:flex;justify-content:space-between}
+.spsh .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.spsh .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#14b8a6,#1ed760,#8dffbd);box-shadow:0 0 12px rgba(30,215,96,.6);transition:width .8s cubic-bezier(.2,.8,.2,1) .3s}
+.spsh .popw:not(.has){display:none}
+.spsh .go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;color:#03200f;background:linear-gradient(180deg,#8dffbd,#1ed760);box-shadow:0 10px 30px -8px rgba(30,215,96,.7),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.spsh .go:active{transform:scale(.97)}
+.spsh .go svg{width:20px;height:20px}
+.spsh .ld{opacity:.45}
+@media(prefers-reduced-motion:reduce){.spsh .in,.spsh .cov,.spsh .gr div,.spsh .bar i{transition:none}}
+</style>
+<script id="spsheetjs">
+{
+const box=document.querySelector('.sp');
+if(box){
+const U='https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8';
+const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
+const pl=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
+const L={ru:{times:['раз','раза','раз'],tot:'Ты слушал',time:'Всего времени',rank:'Место в топе',last:'Последний раз',per:{week:'за неделю',month:'за месяц',year:'за год'},pop:'Популярность в Spotify',open:'Слушать в Spotify',h:'ч',m:'мин',none:'—',today:'сегодня',yest:'вчера',ex:'18+',dur:'Длительность',loc:'ru-RU'},
+ ua:{times:['раз','рази','разів'],tot:'Ти слухав',time:'Усього часу',rank:'Місце в топі',last:'Останній раз',per:{week:'за тиждень',month:'за місяць',year:'за рік'},pop:'Популярність у Spotify',open:'Слухати в Spotify',h:'год',m:'хв',none:'—',today:'сьогодні',yest:'учора',ex:'18+',dur:'Тривалість',loc:'uk-UA'},
+ en:{times:['time','times','times'],tot:'You played it',time:'Total time',rank:'Chart spot',last:'Last played',per:{week:'this week',month:'this month',year:'this year'},pop:'Spotify popularity',open:'Play on Spotify',h:'h',m:'min',none:'—',today:'today',yest:'yesterday',ex:'Explicit',dur:'Duration',loc:'en-GB'}};
+const sh=document.createElement('div');sh.className='spsh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');
+sh.innerHTML='<div class="in"><div class="grab"></div><button class="x" type="button" aria-label="×">×</button><img class="cov" alt=""><h3></h3><div class="ar"></div><div class="al"></div><div class="tags"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div><div class="gr"><div><small class="k1"></small><b class="v1"></b></div><div><small class="k2"></small><b class="v2"></b></div><div><small class="k3"></small><b class="v3"></b></div><div><small class="k4"></small><b class="v4"></b></div></div><div class="popw"><div class="pop"><span class="pk"></span><span class="pv"></span></div><div class="bar"><i></i></div></div><a class="go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="gt"></span></a></div>';
+document.body.appendChild(sh);
+const q=s=>sh.querySelector(s),put=(s,v)=>{const e=q(s);if(e)e.textContent=v};
+const fmtT=(ms,w)=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' '+w.h+' '+(m%60)+' '+w.m:m+' '+w.m};
+const fmtLast=(iso,w)=>{const d=new Date(iso);if(isNaN(d))return w.none;const now=new Date(),t=d.toLocaleTimeString(w.loc,{hour:'2-digit',minute:'2-digit'});const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((day(now)-day(d))/864e5);if(diff===0)return w.today+', '+t;if(diff===1)return w.yest+', '+t;return d.toLocaleDateString(w.loc,{day:'numeric',month:'short'})+', '+t};
+let cur=null,lastFocus=null;
+function open(a){
+ const w=L[lang()];cur=a;lastFocus=document.activeElement;
+ const per=(document.querySelector('.sptabs button[aria-pressed="true"]')||{}).dataset;const r=(per&&per.r)||'month';
+ const img=a.querySelector('img');q('.cov').src=img?img.currentSrc||img.src:'';
+ put('h3',a.querySelector('.t b').textContent);put('.ar',a.querySelector('.t>span').textContent);put('.al',a.dataset.alb||'');
+ put('.t1',a.dataset.ex?w.ex:'');put('.t2','');put('.t3','');
+ put('.k1',w.tot);put('.k2',w.time);put('.k3',w.rank+' '+w.per[r]);put('.k4',w.last);
+ const rk=a.dataset.rk||String([...box.querySelectorAll(':scope>a')].indexOf(a)+1);
+ put('.v1',w.none);put('.v2',a.querySelector('.d').textContent?w.dur+' '+a.querySelector('.d').textContent:w.none);put('.v3','#'+rk);put('.v4',w.none);
+ const pop=parseInt(a.dataset.pop,10);q('.popw').classList.toggle('has',!isNaN(pop));put('.pk',w.pop);put('.pv',isNaN(pop)?'':pop+'/100');q('.bar i').style.width='0';
+ q('.go').href=a.href;put('.gt',w.open);
+ q('.gr').classList.add('ld');
+ sh.classList.add('on');document.documentElement.style.overflow='hidden';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!isNaN(pop))q('.bar i').style.width=pop+'%'}));
+ setTimeout(()=>q('.x').focus({preventScroll:true}),50);
+ const sid=a.dataset.sid;
+ if(sid){Promise.all([fetch(U+'/streams/tracks/'+encodeURIComponent(sid)+'/stats').then(x=>x.ok?x.json():null).catch(()=>null),fetch(U+'/streams/tracks/'+encodeURIComponent(sid)+'?limit=1').then(x=>x.ok?x.json():null).catch(()=>null)]).then(([s,l])=>{
+  if(cur!==a)return;const w=L[lang()];const it=s&&s.items;
+  if(it&&typeof it.count==='number'){put('.v1',it.count+' '+(lang()==='en'?(it.count===1?w.times[0]:w.times[1]):pl(it.count,w.times)));put('.k2',w.time);put('.v2',fmtT(it.durationMs||0,w))}
+  const e=l&&l.items&&l.items[0];if(e&&e.endTime)put('.v4',fmtLast(e.endTime,w));
+  q('.gr').classList.remove('ld')})}else{
+  const pc=a.querySelector('.pc');if(pc&&pc.textContent){put('.v1',pc.textContent.split(' · ')[0])}q('.gr').classList.remove('ld')}
+}
+function close(){sh.classList.remove('on');document.documentElement.style.overflow='';cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+box.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.parentElement!==box||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();open(a)});
+q('.x').addEventListener('click',close);sh.addEventListener('click',e=>{if(e.target===sh)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+let y0=null;q('.in').addEventListener('touchstart',e=>{y0=q('.in').scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+q('.in').addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)close();y0=null},{passive:true});
+}
+}
+</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='6.0';t.textContent='Карточка трека';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
