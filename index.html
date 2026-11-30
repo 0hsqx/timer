@@ -920,5 +920,41 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ln
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.0';t.textContent='Живые счётчики';m.textContent='все '+(l.children.length+1)}}</script>
 <script id="rbxava">{const img=document.querySelector('.ava img');if(img){let busy=false;const load=async()=>{if(busy)return;busy=true;try{const r=await fetch('https://thumbnails.roproxy.com/v1/users/avatar?userIds=696070391&size=420x420&format=Webp&isCircular=false',{cache:'no-store'});const j=await r.json();const d=j&&j.data&&j.data[0];const u=d&&d.state==='Completed'&&d.imageUrl;if(u&&/^https:\/\/[a-z0-9.-]*rbxcdn\.com\//.test(u)&&img.dataset.u!==u){await new Promise((ok,no)=>{const n=new Image();n.onload=ok;n.onerror=no;n.src=u});img.src=u;img.dataset.u=u}}catch(e){}busy=false};load();setInterval(load,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.1';t.textContent='Живая аватарка Roblox';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="spot">
+.sec-sp{order:3;display:flex;flex-direction:column}
+.sec-sp>.label:first-child{margin-left:18px}
+.sp{border-radius:28px;background:#04050a;padding:8px;position:relative;display:flex;flex-direction:column}
+.sp a{display:grid;grid-template-columns:22px 48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:18px;color:inherit;text-decoration:none;transition:background .2s}
+.sp a:hover{background:rgba(255,255,255,.05)}
+.sp .n{font-weight:600;font-size:15px;color:var(--soft);text-align:center;font-variant-numeric:tabular-nums}
+.sp a:first-child .n{color:rgb(var(--tint,110,150,255))}
+.sp img{width:48px;height:48px;border-radius:10px;display:block;object-fit:cover;background:rgba(255,255,255,.06);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.sp .t{min-width:0}
+.sp .t b{display:block;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .t span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.sp .d{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sp .spf{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--soft);padding:8px 12px 4px;margin-top:2px;border-top:1px solid rgba(255,255,255,.06)}
+.sp .spf a{display:inline;padding:0;color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+.sp .spf a:hover{background:none;color:#fff}
+@media(min-width:1000px){.sec-sp{grid-column:2;grid-row:4/span 2;margin:0}.sec-live{grid-column:1!important}.sec-status{grid-column:1!important;grid-row:5!important}.sec-sp .sp{flex:1;justify-content:space-between}.sec-status .row b,.sec-status .row .tag{font-size:16px!important;white-space:nowrap}.sec-status .row{padding:14px 16px!important}.lv b{font-size:clamp(21px,2.2vw,34px)!important}}
+</style>
+<script id="spotjs">
+{
+const SP=[{"t": "lulz", "a": "Lil Rozed", "d": "1:07", "id": "40JFnhsBruFyUyhwDS9Jak", "c": "https://i.scdn.co/image/ab67616d00001e022cc71095201e2d7beb2462cc"}, {"t": "death note", "a": "itzice, k1n1ch", "d": "1:40", "id": "5VqZzlITowFHtjqdWMMiW9", "c": "https://i.scdn.co/image/ab67616d00001e02402d17d8669fb847dc075f4b"}, {"t": "ДЕНЬГИ В КЛУБЕ", "a": "Scally Milano", "d": "1:50", "id": "3mfJrRr80Snn0tH71kv5LQ", "c": "https://i.scdn.co/image/ab67616d00001e0236c19cbedcabaf90a0018f8c"}, {"t": "Function", "a": "Oscilloscope Music", "d": "7:22", "id": "4ig5D44mocd4mwny5YhaxM", "c": "https://i.scdn.co/image/ab67616d00001e021962886e8bbbb23813b8901b"}, {"t": "math tekk", "a": "magilarp", "d": "1:13", "id": "4kiA4lfQ2Gvd6vzl35ncTV", "c": "https://i.scdn.co/image/ab67616d00001e027f6148d4bce14fd640c551f9"}];
+const anchor=document.querySelector('.rbx');
+if(anchor){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=document.createElement('div');sec.className='sec sec-sp';
+sec.innerHTML='<p class="label" id="spLbl"></p><div class="sp glass">'+SP.map((x,i)=>'<a href="https://open.spotify.com/track/'+esc(x.id)+'" target="_blank" rel="noopener"><span class="n">'+(i+1)+'</span><img alt="" loading="lazy" src="'+esc(x.c)+'"><span class="t"><b>'+esc(x.t)+'</b><span>'+esc(x.a)+'</span></span><span class="d">'+esc(x.d)+'</span></a>').join('')+'<div class="spf"><span id="spNote"></span><a href="https://open.spotify.com/user/ziul4vxr71ufum2p7czyls2u8" target="_blank" rel="noopener">Lil hsqx</a></div></div>';
+anchor.after(sec);
+const W={ru:['Топ-5 в Spotify за месяц','обновлено 1 дек.'],ua:['Топ-5 у Spotify за місяць','оновлено 1 груд.'],en:['Top 5 on Spotify this month','updated 1 Dec']};
+const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
+const put=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v};
+const upd=()=>{const w=W[lang()];put('spLbl',w[0]);put('spNote',w[1])};
+upd();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lng'))setTimeout(upd,0)});setInterval(upd,1000);
+}
+}
+</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.2';t.textContent='Топ-5 Spotify';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
