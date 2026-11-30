@@ -682,6 +682,7 @@ body{background:#000}
 @media(max-width:420px){.tools{padding:7px 7px 7px 12px}.shr span{display:none}.shr{padding:9px}.swb{width:20px;height:20px}.lng button{padding:7px 8px}}
 @media(min-width:1000px){.wrap>.pill{grid-column:1!important}.wrap>.tools{grid-column:2;grid-row:1;margin:0}}
 html:not([data-t="blue"]) .heroCard::before,html:not([data-t="blue"]) .prg::before,html:not([data-t="blue"]) .cover,html:not([data-t="blue"]) .edge,html:not([data-t="blue"]) .ava::before,html:not([data-t="blue"]) .spark:not(.pillg .spark),html:not([data-t="blue"]) .live i,html:not([data-t="blue"]) .pillg,html:not([data-t="blue"]) .chip.g,html:not([data-t="blue"]) .rlink,html:not([data-t="blue"]) .tag,html:not([data-t="blue"]) .dot.past i,html:not([data-t="blue"]) .dot.now i,html:not([data-t="blue"]) .pfill,html:not([data-t="blue"]) .plbl.in,html:not([data-t="blue"]) .tgi i{filter:hue-rotate(var(--hr,0deg))!important}
+html[data-t="white"] .heroCard::before,html[data-t="white"] .prg::before,html[data-t="white"] .cover,html[data-t="white"] .edge,html[data-t="white"] .ava::before,html[data-t="white"] .spark:not(.pillg .spark),html[data-t="white"] .live i,html[data-t="white"] .pillg,html[data-t="white"] .chip.g,html[data-t="white"] .rlink,html[data-t="white"] .tag,html[data-t="white"] .dot.past i,html[data-t="white"] .dot.now i,html[data-t="white"] .pfill,html[data-t="white"] .plbl.in,html[data-t="white"] .tgi i{filter:saturate(0) brightness(1.45)!important}
 html[data-t="violet"]{--hr:52deg}html[data-t="green"]{--hr:-82deg}html[data-t="red"]{--hr:132deg}
 .shBox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78)}
 .shBox.on{display:flex}
@@ -698,7 +699,7 @@ const app=document.getElementById('app');
 const pill=app&&app.querySelector('.pill');
 let LS={};try{LS=window.localStorage}catch(e){}
 const get=k=>{try{return LS.getItem(k)}catch(e){return null}},put=(k,v)=>{try{LS.setItem(k,v)}catch(e){}};
-const TH={blue:['#3d7bff',0],violet:['#9b5cff',52],green:['#2fd47a',-82],red:['#ff3d5a',132]};
+const TH={blue:['#3d7bff',0],violet:['#9b5cff',52],green:['#2fd47a',-82],red:['#ff3d5a',132],white:['#f2f4f8',0]};
 const tools=document.createElement('div');tools.className='tools glass';tools.id='tools';
 tools.innerHTML='<div class="grp" role="group" aria-label="Цвет">'+Object.keys(TH).map(k=>'<button class="swb" data-t="'+k+'" style="--c:'+TH[k][0]+'" aria-label="'+k+'"></button>').join('')+'</div>'+
 '<div class="lng" role="group" aria-label="Язык"><button data-l="ru">RU</button><button data-l="ua">UA</button><button data-l="en">EN</button></div>'+
@@ -813,7 +814,7 @@ const T=id=>{const e=document.getElementById(id);return e?e.textContent.trim():'
 async function draw(){
  try{await Promise.all(['600 100px Onest','400 100px Onest','300 100px Onest'].map(f=>document.fonts.load(f)))}catch(e){}
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- const off=(TH[document.documentElement.dataset.t]||TH.blue)[1];const hs=(h,s,l,a)=>`hsla(${h+off},${s}%,${l}%,${a==null?1:a})`;
+ const off=(TH[document.documentElement.dataset.t]||TH.blue)[1];const mono=document.documentElement.dataset.t==='white';const hs=(h,s,l,a)=>`hsla(${h+off},${mono?0:s}%,${mono?Math.min(96,l+18):l}%,${a==null?1:a})`;
  x.fillStyle='#000';x.fillRect(0,0,W,H);
  const R=1150,cy=1080+R;
  let g=x.createRadialGradient(540,1080,0,540,1080,760);g.addColorStop(0,hs(222,100,55,.55));g.addColorStop(.45,hs(228,100,45,.18));g.addColorStop(1,'rgba(0,0,0,0)');
@@ -854,5 +855,6 @@ document.getElementById('shGo').addEventListener('click',async()=>{if(!blob)retu
 DICT['Если файл не скачался — нажми и удержи картинку']=P('Якщо файл не завантажився — натисни й утримуй картинку','If nothing downloaded, press and hold the image');
 }
 </script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>30 нояб.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='4.6';t.textContent='Белая тема';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
