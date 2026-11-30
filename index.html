@@ -1020,5 +1020,29 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ln
 }
 </script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.5';t.textContent='Живой топ Spotify';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="spdesign">
+.sp{padding:10px!important;gap:6px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 0% 0%,rgba(16,92,52,.55),transparent 60%),radial-gradient(80% 70% at 100% 105%,rgba(24,150,80,.45),transparent 62%),linear-gradient(165deg,#04180d 0%,#020a06 55%,#03140b 100%)!important;box-shadow:0 18px 50px -18px rgba(30,215,96,.45),inset 0 1px 0 rgba(180,255,215,.08)!important}
+.sp::before{content:"";position:absolute;z-index:0;pointer-events:none;width:120%;aspect-ratio:1;left:62%;top:-38%;border-radius:50%;box-shadow:-2px 0 0 rgba(190,255,220,.5),-8px 0 22px rgba(30,215,96,.6),-40px 0 90px rgba(30,215,96,.28),inset 40px 0 70px rgba(30,215,96,.18);background:radial-gradient(60% 60% at 30% 50%,rgba(30,215,96,.12),transparent 70%)}
+.sp>a{grid-template-columns:28px 50px minmax(0,1fr) auto!important;padding:8px 14px 8px 8px!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(150,255,200,.07),0 6px 18px -8px rgba(0,0,0,.6);transition:background .25s,box-shadow .25s,transform .25s!important}
+.sp>a:hover{background:linear-gradient(180deg,rgba(150,255,200,.11),rgba(150,255,200,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(150,255,200,.2),0 8px 24px -8px rgba(30,215,96,.35);transform:translateX(2px)}
+.sp>a:first-child{background:linear-gradient(100deg,rgba(30,215,96,.30),rgba(30,215,96,.08) 55%,rgba(30,215,96,.03))!important;box-shadow:inset 0 1px 0 rgba(200,255,225,.25),inset 0 0 0 1px rgba(141,255,189,.32),0 0 28px -6px rgba(30,215,96,.45)}
+.sp .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px!important;color:#cfe9da!important;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(150,255,200,.12)}
+.sp>a:first-child .n{color:#03200f!important;background:radial-gradient(circle at 35% 30%,#d4ffe6,#1ed760 60%,#0f9c45);box-shadow:0 0 14px rgba(30,215,96,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.sp img{width:50px!important;height:50px!important;border-radius:14px!important;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)!important}
+.sp>a:first-child img{box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 2px rgba(141,255,189,.55),0 0 18px rgba(30,215,96,.45)!important}
+.sp .t b{font-size:16px}
+.sp .t>span:not(.pc){color:#9fb8aa!important}
+.sp .d{padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(150,255,200,.1);color:#bfe3cf!important;font-size:12px!important}
+.sp>a:first-child .d{background:rgba(30,215,96,.16);box-shadow:inset 0 0 0 1px rgba(141,255,189,.3);color:#d6ffe6!important}
+.sp .spf{border-top:0!important;margin-top:2px!important;padding:8px 10px 2px!important;align-items:center}
+.sp .spf>span{display:inline-flex;align-items:center;gap:7px;color:#9fb8aa}
+.sp .spf>span::before{content:"";width:7px;height:7px;border-radius:50%;background:#1ed760;box-shadow:0 0 8px #1ed760}
+.sp .spf>span:empty::before,.sp.live #spNote::before,.sp:not(.live) #spNote2::before{display:none}
+.sp .spf a{padding:5px 11px!important;border-radius:999px;text-decoration:none!important;color:#d6ffe6!important;background:rgba(30,215,96,.12);box-shadow:inset 0 0 0 1px rgba(141,255,189,.28)}
+.sp .spf a:hover{background:rgba(30,215,96,.22)!important}
+.sec-sp>.label:first-child{display:flex;align-items:center;gap:8px;color:#9fe0b9}
+.sec-sp>.label:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760;box-shadow:0 0 10px #1ed760}
+</style>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.6';t.textContent='Новый дизайн Spotify';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
