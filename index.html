@@ -1000,6 +1000,20 @@ html .sp.glass::after{padding:1.5px!important;background:linear-gradient(135deg,
 #spLbl2::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760;box-shadow:0 0 10px #1ed760}
 .sp .spempty{display:none;position:relative;z-index:4;text-align:center;color:#9fb8aa;font-size:14px;padding:22px 10px}
 .sp.empty .spempty{display:block}
+.sptabs{overflow:hidden}
+.sptabs .ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(180deg,#8dffbd,#1ed760);box-shadow:0 0 18px rgba(30,215,96,.5),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1);will-change:transform}
+.sptabs button{position:relative;z-index:1;transition:color .3s,transform .15s!important}
+.sptabs button:active{transform:scale(.94)}
+.sptabs.ready button[aria-pressed="true"]{background:none!important;box-shadow:none!important}
+@keyframes spIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes spCov{0%{opacity:0;transform:scale(.6) rotate(-8deg)}70%{transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:none}}
+.sp.anim>a{animation:spIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.sp.anim>a img{animation:spCov .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+.sp>a img{transition:transform .3s cubic-bezier(.2,.8,.2,1)!important}
+.sp>a:hover img{transform:scale(1.07) rotate(-2deg)}
+.sp>a:active{transform:scale(.985)!important}
+.sp img.noimg{background:linear-gradient(135deg,#1ed760,#0b5f2e)!important}
+@media(prefers-reduced-motion:reduce){.sp.anim>a,.sp.anim>a img{animation:none}.sptabs .ind{transition:none}}
 </style>
 <script id="spstatsjs">
 {
@@ -1007,7 +1021,7 @@ const box=document.querySelector('.sp'),sec=document.querySelector('.sec-sp');
 if(box&&sec){
 const foot=box.querySelector('.spf');if(foot&&!document.getElementById('spNote2'))foot.firstElementChild.insertAdjacentHTML('afterend','<span id="spNote2"></span>');
 const lbl=document.getElementById('spLbl');if(lbl&&!document.getElementById('spLbl2'))lbl.insertAdjacentHTML('afterend','<p class="label" id="spLbl2"></p>');
-box.insertAdjacentHTML('beforebegin','<div class="sptabs" role="group"><button type="button" data-r="week"></button><button type="button" data-r="month"></button><button type="button" data-r="year"></button></div>');
+box.insertAdjacentHTML('beforebegin','<div class="sptabs" role="group"><span class="ind"></span><button type="button" data-r="week"></button><button type="button" data-r="month"></button><button type="button" data-r="year"></button></div>');
 if(foot)foot.insertAdjacentHTML('beforebegin','<div class="spempty" id="spEmpty"></div>');
 const API={week:'range=days',month:'range=weeks',year:'range=lifetime'};
 const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
@@ -1020,16 +1034,25 @@ const cache={};
 const dur=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const played=(ms,w)=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' '+w.h+' '+(m%60)+' '+w.m:m+' '+w.m};
 const put=(e,v)=>{if(e&&e.textContent!==v)e.textContent=v};
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const OKIMG=/^https:\/\/(i\.scdn\.co|is\d+-ssl\.mzstatic\.com)\//;
+const coverOf=t=>{for(const al of (t.albums||[])){const s=al&&al.image;if(s&&OKIMG.test(s))return s.replace(/\/768x768bb\.jpg$/,'/300x300bb.jpg')}return ''};
+const preload=items=>Promise.race([Promise.all(items.map(it=>new Promise(ok=>{const s=coverOf(it.track||{});if(!s)return ok();const im=new Image();im.onload=im.onerror=ok;im.src=s}))),new Promise(ok=>setTimeout(ok,1500))]);
+let animNext=true;
+function moveInd(){const tabs=sec.querySelector('.sptabs'),ind=tabs&&tabs.querySelector('.ind'),b=tabs&&tabs.querySelector('button[aria-pressed="true"]');if(!ind||!b||!b.offsetWidth)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';tabs.classList.add('ready')}
+window.addEventListener('resize',()=>moveInd());
 function chrome(){const w=L[lang()];
  sec.querySelectorAll('.sptabs button').forEach(b=>{put(b,w.tab[b.dataset.r]);b.setAttribute('aria-pressed',b.dataset.r===range)});
- put(document.getElementById('spLbl2'),w.t[range]);put(document.getElementById('spNote2'),w.live);put(document.getElementById('spEmpty'),w.empty)}
+ put(document.getElementById('spLbl2'),w.t[range]);requestAnimationFrame(moveInd);put(document.getElementById('spNote2'),w.live);put(document.getElementById('spEmpty'),w.empty)}
 function render(){
  chrome();const items=cache[range];if(!items)return;const l=lang(),w=L[l];
  const rows=box.querySelectorAll(':scope>a');
  box.classList.toggle('empty',items.length===0);
+ rows.forEach((a,i)=>a.style.setProperty('--i',i));
+ if(animNext){animNext=false;box.classList.remove('anim');void box.offsetWidth;box.classList.add('anim');clearTimeout(box._at);box._at=setTimeout(()=>box.classList.remove('anim'),1200)}
  rows.forEach((a,i)=>{const it=items[i];a.classList.toggle('off',!it);if(!it)return;const t=it.track||{};
   const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;
-  const img=a.querySelector('img'),src=((t.albums||[])[0]||{}).image;if(img&&src&&/^https:\/\/i\.scdn\.co\//.test(src)&&img.getAttribute('src')!==src)img.src=src;
+  const img=a.querySelector('img'),src=coverOf(t);if(img){img.loading='eager';img.onerror=()=>{img.onerror=null;img.src=BLANK;img.classList.add('noimg')};if(src){if(img.getAttribute('src')!==src){img.classList.remove('noimg');img.src=src}}else{img.src=BLANK;img.classList.add('noimg')}}
   put(a.querySelector('.t b'),t.name||'');
   put(a.querySelector('.t>span'),(t.artists||[]).map(x=>x.name).join(', '));
   if(t.durationMs)put(a.querySelector('.d'),dur(t.durationMs));
@@ -1040,9 +1063,9 @@ function render(){
 }
 const busy={};
 async function load(r,force){if(busy[r])return;if(cache[r]&&!force){render();return}busy[r]=true;if(r===range)box.classList.add('loading');
- try{const x=await fetch('https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8/top/tracks?'+API[r],{cache:'no-store'});if(x.ok){const j=await x.json();cache[r]=(j.items||[]).slice(0,5);if(r===range)render()}}catch(e){}
+ try{const x=await fetch('https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8/top/tracks?'+API[r],{cache:'no-store'});if(x.ok){const j=await x.json();const it=(j.items||[]).slice(0,5);const changed=JSON.stringify(it.map(i=>i.track&&i.track.id))!==JSON.stringify((cache[r]||[]).map(i=>i.track&&i.track.id));if(changed&&r===range)animNext=true;await preload(it);cache[r]=it;if(r===range)render()}}catch(e){}
  busy[r]=false;if(r===range)box.classList.remove('loading')}
-sec.querySelector('.sptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.r===range)return;range=b.dataset.r;try{localStorage.setItem('tw_sprange',range)}catch(er){}chrome();load(range)});
+sec.querySelector('.sptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.r===range)return;range=b.dataset.r;animNext=true;try{localStorage.setItem('tw_sprange',range)}catch(er){}chrome();load(range)});
 load(range);setInterval(()=>load(range,true),300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(range,true)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lng'))setTimeout(render,0)});
 }
@@ -1074,5 +1097,6 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ln
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.6';t.textContent='Новый дизайн Spotify';m.textContent='все '+(l.children.length+1)}}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.7';t.textContent='Неделя, месяц, год';m.textContent='все '+(l.children.length+1)}}</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.8';t.textContent='Анимации и обложки';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
