@@ -1052,7 +1052,7 @@ function render(){
  if(animNext){animNext=false;box.classList.remove('anim');void box.offsetWidth;box.classList.add('anim');clearTimeout(box._at);box._at=setTimeout(()=>box.classList.remove('anim'),1200)}
  rows.forEach((a,i)=>{const it=items[i];a.classList.toggle('off',!it);if(!it)return;const t=it.track||{};
   const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;
-  const img=a.querySelector('img'),src=coverOf(t);if(img){img.loading='eager';img.onerror=()=>{img.onerror=null;img.src=BLANK;img.classList.add('noimg')};if(src){if(img.getAttribute('src')!==src){img.classList.remove('noimg');img.src=src}}else{img.src=BLANK;img.classList.add('noimg')}}
+  const img=a.querySelector('img'),src=(window.__spCov||{})[id]||coverOf(t);if(img){img.loading='eager';img.onerror=()=>{img.onerror=null;img.src=BLANK;img.classList.add('noimg')};if(src){if(img.getAttribute('src')!==src){img.classList.remove('noimg');img.src=src}}else{img.src=BLANK;img.classList.add('noimg')}}
   put(a.querySelector('.t b'),t.name||'');
   put(a.querySelector('.t>span'),(t.artists||[]).map(x=>x.name).join(', '));
   if(t.durationMs)put(a.querySelector('.d'),dur(t.durationMs));
@@ -1098,5 +1098,25 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ln
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.6';t.textContent='Новый дизайн Spotify';m.textContent='все '+(l.children.length+1)}}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.7';t.textContent='Неделя, месяц, год';m.textContent='все '+(l.children.length+1)}}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.8';t.textContent='Анимации и обложки';m.textContent='все '+(l.children.length+1)}}</script>
+<script id="spcov">
+{
+const box=document.querySelector('.sp');
+if(box){
+const KEY='tw_spcov',TTL=20*60*1000;let C={};try{C=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const M=window.__spCov=window.__spCov||{};for(const k in C)if(C[k]&&C[k][0])M[k]=C[k][0];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
+const idOf=a=>{const m=/\/track\/([A-Za-z0-9]{22})/.exec(a.getAttribute('href')||'');return m&&m[1]};
+const apply=(id,u)=>box.querySelectorAll(':scope>a').forEach(a=>{if(idOf(a)!==id)return;const im=a.querySelector('img');if(im&&im.getAttribute('src')!==u){const n=new Image();n.onload=()=>{if(idOf(a)===id){im.classList.remove('noimg');im.src=u}};n.src=u}});
+const inflight={};
+async function check(id){if(inflight[id])return;const c=C[id];if(c&&Date.now()-c[1]<TTL){apply(id,c[0]);return}inflight[id]=1;
+ try{const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+id),{cache:'no-store'});if(r.ok){const j=await r.json();const u=j&&j.thumbnail_url;if(u&&/^https:\/\/(i\.scdn\.co|image-cdn-[a-z0-9-]+\.spotifycdn\.com)\//.test(u)){C[id]=[u,Date.now()];M[id]=u;save();apply(id,u)}}}catch(e){}
+ delete inflight[id]}
+let t=0;const run=()=>{clearTimeout(t);t=setTimeout(()=>box.querySelectorAll(':scope>a:not(.off)').forEach(a=>{const id=idOf(a);if(id)check(id)}),250)};
+new MutationObserver(run).observe(box,{subtree:true,attributes:true,attributeFilter:['href','src','class']});
+run();setInterval(run,TTL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
+}
+}
+</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.9';t.textContent='Свежие обложки';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
