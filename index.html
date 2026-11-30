@@ -985,36 +985,65 @@ html .sp.glass::after{padding:1.5px!important;background:linear-gradient(135deg,
 .sp.live #spNote{display:none}
 .sp #spNote2{display:none}.sp.live #spNote2{display:inline}
 </style>
+<style id="sptabs">
+.sptabs{display:none;position:relative;z-index:4;gap:4px;padding:4px;margin:0 0 10px;border-radius:999px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(150,255,200,.12),inset 0 1px 0 rgba(255,255,255,.05)}
+.sec-sp.splive .sptabs{display:flex}
+.sp .pc{color:#1ed760!important}
+.sptabs button{flex:1;min-height:0!important;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:10px 8px;border-radius:999px;color:#9fb8aa;background:none;transition:background .25s,color .25s,box-shadow .25s}
+.sptabs button:hover{color:#e6ffef}
+.sptabs button[aria-pressed="true"]{color:#03200f;background:linear-gradient(180deg,#8dffbd,#1ed760);box-shadow:0 0 16px rgba(30,215,96,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.sp.loading>a{opacity:.45;transition:opacity .2s}
+.sp>a.off{display:none!important}
+.sec-sp.splive #spLbl{display:none}
+#spLbl2{display:none;align-items:center;gap:8px;color:#9fe0b9}
+.sec-sp.splive #spLbl2{display:flex}
+#spLbl2::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760;box-shadow:0 0 10px #1ed760}
+.sp .spempty{display:none;position:relative;z-index:4;text-align:center;color:#9fb8aa;font-size:14px;padding:22px 10px}
+.sp.empty .spempty{display:block}
+</style>
 <script id="spstatsjs">
 {
-const box=document.querySelector('.sp');
-if(box){
+const box=document.querySelector('.sp'),sec=document.querySelector('.sec-sp');
+if(box&&sec){
 const foot=box.querySelector('.spf');if(foot&&!document.getElementById('spNote2'))foot.firstElementChild.insertAdjacentHTML('afterend','<span id="spNote2"></span>');
+const lbl=document.getElementById('spLbl');if(lbl&&!document.getElementById('spLbl2'))lbl.insertAdjacentHTML('afterend','<p class="label" id="spLbl2"></p>');
+box.insertAdjacentHTML('beforebegin','<div class="sptabs" role="group"><button type="button" data-r="week"></button><button type="button" data-r="month"></button><button type="button" data-r="year"></button></div>');
+if(foot)foot.insertAdjacentHTML('beforebegin','<div class="spempty" id="spEmpty"></div>');
+const API={week:'range=days',month:'range=weeks',year:'range=lifetime'};
 const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
 const pl=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
-const L={ru:{p:['прослушивание','прослушивания','прослушиваний'],h:'ч',m:'мин',live:'обновляется само · stats.fm'},ua:{p:['прослуховування','прослуховування','прослуховувань'],h:'год',m:'хв',live:'оновлюється само · stats.fm'},en:{p:['play','plays','plays'],h:'h',m:'min',live:'updates live · stats.fm'}};
-let items=null;
+const L={ru:{p:['прослушивание','прослушивания','прослушиваний'],h:'ч',m:'мин',live:'обновляется само · stats.fm',tab:{week:'Неделя',month:'Месяц',year:'Год'},t:{week:'Топ-5 в Spotify за неделю',month:'Топ-5 в Spotify за месяц',year:'Топ-5 в Spotify за год'},empty:'Пока нет прослушиваний за этот период'},
+ ua:{p:['прослуховування','прослуховування','прослуховувань'],h:'год',m:'хв',live:'оновлюється само · stats.fm',tab:{week:'Тиждень',month:'Місяць',year:'Рік'},t:{week:'Топ-5 у Spotify за тиждень',month:'Топ-5 у Spotify за місяць',year:'Топ-5 у Spotify за рік'},empty:'Поки немає прослуховувань за цей період'},
+ en:{p:['play','plays','plays'],h:'h',m:'min',live:'updates live · stats.fm',tab:{week:'Week',month:'Month',year:'Year'},t:{week:'Top 5 on Spotify this week',month:'Top 5 on Spotify this month',year:'Top 5 on Spotify this year'},empty:'No plays in this period yet'}};
+let range='month';try{const s=localStorage.getItem('tw_sprange');if(API[s])range=s}catch(e){}
+const cache={};
 const dur=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const played=(ms,w)=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' '+w.h+' '+(m%60)+' '+w.m:m+' '+w.m};
+const put=(e,v)=>{if(e&&e.textContent!==v)e.textContent=v};
+function chrome(){const w=L[lang()];
+ sec.querySelectorAll('.sptabs button').forEach(b=>{put(b,w.tab[b.dataset.r]);b.setAttribute('aria-pressed',b.dataset.r===range)});
+ put(document.getElementById('spLbl2'),w.t[range]);put(document.getElementById('spNote2'),w.live);put(document.getElementById('spEmpty'),w.empty)}
 function render(){
- if(!items)return;const l=lang(),w=L[l];
+ chrome();const items=cache[range];if(!items)return;const l=lang(),w=L[l];
  const rows=box.querySelectorAll(':scope>a');
- items.forEach((it,i)=>{const a=rows[i];if(!a)return;const t=it.track||{};
+ box.classList.toggle('empty',items.length===0);
+ rows.forEach((a,i)=>{const it=items[i];a.classList.toggle('off',!it);if(!it)return;const t=it.track||{};
   const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;
   const img=a.querySelector('img'),src=((t.albums||[])[0]||{}).image;if(img&&src&&/^https:\/\/i\.scdn\.co\//.test(src)&&img.getAttribute('src')!==src)img.src=src;
-  a.querySelector('.t b').textContent=t.name||'';
-  a.querySelector('.t>span').textContent=(t.artists||[]).map(x=>x.name).join(', ');
-  if(t.durationMs)a.querySelector('.d').textContent=dur(t.durationMs);
+  put(a.querySelector('.t b'),t.name||'');
+  put(a.querySelector('.t>span'),(t.artists||[]).map(x=>x.name).join(', '));
+  if(t.durationMs)put(a.querySelector('.d'),dur(t.durationMs));
   let pc=a.querySelector('.pc');if(!pc){pc=document.createElement('span');pc.className='pc';a.querySelector('.t').appendChild(pc)}
-  const txt=it.streams!=null?it.streams+' '+(l==='en'?(it.streams===1?w.p[0]:w.p[1]):pl(it.streams,w.p))+(it.playedMs?' · '+played(it.playedMs,w):''):'';
-  if(pc.textContent!==txt)pc.textContent=txt;
+  put(pc,it.streams!=null?it.streams+' '+(l==='en'?(it.streams===1?w.p[0]:w.p[1]):pl(it.streams,w.p))+(it.playedMs?' · '+played(it.playedMs,w):''):'');
  });
- const n2=document.getElementById('spNote2');if(n2&&n2.textContent!==w.live)n2.textContent=w.live;
- box.classList.add('live');
+ box.classList.add('live');sec.classList.add('splive');
 }
-let busy=false;
-async function load(){if(busy)return;busy=true;try{const r=await fetch('https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8/top/tracks?range=weeks',{cache:'no-store'});if(r.ok){const j=await r.json();const it=(j.items||[]).slice(0,5);if(it.length===5){items=it;render()}}}catch(e){}busy=false}
-load();setInterval(load,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+const busy={};
+async function load(r,force){if(busy[r])return;if(cache[r]&&!force){render();return}busy[r]=true;if(r===range)box.classList.add('loading');
+ try{const x=await fetch('https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8/top/tracks?'+API[r],{cache:'no-store'});if(x.ok){const j=await x.json();cache[r]=(j.items||[]).slice(0,5);if(r===range)render()}}catch(e){}
+ busy[r]=false;if(r===range)box.classList.remove('loading')}
+sec.querySelector('.sptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.r===range)return;range=b.dataset.r;try{localStorage.setItem('tw_sprange',range)}catch(er){}chrome();load(range)});
+load(range);setInterval(()=>load(range,true),300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(range,true)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lng'))setTimeout(render,0)});
 }
 }
@@ -1044,5 +1073,6 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ln
 .sec-sp>.label:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760;box-shadow:0 0 10px #1ed760}
 </style>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.6';t.textContent='Новый дизайн Spotify';m.textContent='все '+(l.children.length+1)}}</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.7';t.textContent='Неделя, месяц, год';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
