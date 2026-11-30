@@ -979,5 +979,46 @@ html .sp.glass::after{padding:1.5px!important;background:linear-gradient(135deg,
 </style>
 <script>{const l=document.querySelector('.sec-live');if(l)l.remove()}</script>
 <script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.4';t.textContent='Чище и ровнее';m.textContent='все '+(l.children.length+1)}}</script>
+<style id="spstats">
+.sp .pc{display:block;font-size:12px;color:#1ed760;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .pc:empty{display:none}
+.sp.live #spNote{display:none}
+.sp #spNote2{display:none}.sp.live #spNote2{display:inline}
+</style>
+<script id="spstatsjs">
+{
+const box=document.querySelector('.sp');
+if(box){
+const foot=box.querySelector('.spf');if(foot&&!document.getElementById('spNote2'))foot.firstElementChild.insertAdjacentHTML('afterend','<span id="spNote2"></span>');
+const lang=()=>{const l=document.documentElement.lang;return l==='uk'?'ua':l==='en'?'en':'ru'};
+const pl=(n,f)=>{const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
+const L={ru:{p:['прослушивание','прослушивания','прослушиваний'],h:'ч',m:'мин',live:'обновляется само · stats.fm'},ua:{p:['прослуховування','прослуховування','прослуховувань'],h:'год',m:'хв',live:'оновлюється само · stats.fm'},en:{p:['play','plays','plays'],h:'h',m:'min',live:'updates live · stats.fm'}};
+let items=null;
+const dur=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const played=(ms,w)=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?h+' '+w.h+' '+(m%60)+' '+w.m:m+' '+w.m};
+function render(){
+ if(!items)return;const l=lang(),w=L[l];
+ const rows=box.querySelectorAll(':scope>a');
+ items.forEach((it,i)=>{const a=rows[i];if(!a)return;const t=it.track||{};
+  const id=((t.externalIds||{}).spotify||[])[0];if(id&&/^[A-Za-z0-9]{22}$/.test(id))a.href='https://open.spotify.com/track/'+id;
+  const img=a.querySelector('img'),src=((t.albums||[])[0]||{}).image;if(img&&src&&/^https:\/\/i\.scdn\.co\//.test(src)&&img.getAttribute('src')!==src)img.src=src;
+  a.querySelector('.t b').textContent=t.name||'';
+  a.querySelector('.t>span').textContent=(t.artists||[]).map(x=>x.name).join(', ');
+  if(t.durationMs)a.querySelector('.d').textContent=dur(t.durationMs);
+  let pc=a.querySelector('.pc');if(!pc){pc=document.createElement('span');pc.className='pc';a.querySelector('.t').appendChild(pc)}
+  const txt=it.streams!=null?it.streams+' '+(l==='en'?(it.streams===1?w.p[0]:w.p[1]):pl(it.streams,w.p))+(it.playedMs?' · '+played(it.playedMs,w):''):'';
+  if(pc.textContent!==txt)pc.textContent=txt;
+ });
+ const n2=document.getElementById('spNote2');if(n2&&n2.textContent!==w.live)n2.textContent=w.live;
+ box.classList.add('live');
+}
+let busy=false;
+async function load(){if(busy)return;busy=true;try{const r=await fetch('https://api.stats.fm/api/v1/users/ziul4vxr71ufum2p7czyls2u8/top/tracks?range=weeks',{cache:'no-store'});if(r.ok){const j=await r.json();const it=(j.items||[]).slice(0,5);if(it.length===5){items=it;render()}}}catch(e){}busy=false}
+load();setInterval(load,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.lng'))setTimeout(render,0)});
+}
+}
+</script>
+<script>{const v=document.getElementById('lastVer'),t=document.getElementById('lastTitle'),l=document.getElementById('log'),m=document.getElementById('moreTxt');if(v&&t&&l&&m){const li=document.createElement('li');li.innerHTML='<span class="ver"></span><span></span><small>1 дек.</small>';li.children[0].textContent=v.textContent;li.children[1].textContent=t.textContent;l.prepend(li);v.textContent='5.5';t.textContent='Живой топ Spotify';m.textContent='все '+(l.children.length+1)}}</script>
 </body>
 </html>
