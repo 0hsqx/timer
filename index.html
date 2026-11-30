@@ -1271,5 +1271,38 @@ if(wrap){const c=document.createElement('div');c.className='cr2';r.before(c);c.a
 }
 }
 </script>
+<style id="ucbp">
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(120% 90% at 50% 0%,#000 40%,transparent 100%);mask:radial-gradient(120% 90% at 50% 0%,#000 40%,transparent 100%)}
+.wrap{position:relative;z-index:1}
+.heroCard,.prg,.rbx.cmp,.dots,.react,.tools,.wrap>.pill{background:rgba(5,5,6,.82)!important;border:1px dashed rgba(var(--tint,255,255,255),.38)!important;box-shadow:none!important;border-radius:20px!important}
+.wrap>.pill,.tools{border-radius:999px!important}
+.heroCard .edge,.prg .edge,.heroCard::before,.heroCard::after,.prg::before,.prg::after,.dots::after,.react::after,.tools::after,.wrap>.pill::after{display:none!important}
+.heroCard{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"n ti" "n hms";column-gap:16px;row-gap:2px;align-items:center;padding:14px 18px!important;min-height:0!important;text-align:left!important}
+.heroCard .top{grid-area:ti;padding:0!important;margin:0!important;text-align:left!important;align-self:end}
+.heroCard .pillg{display:none!important}
+.heroCard .htitle{font-size:24px!important;margin:0!important;line-height:1.1!important;text-align:left!important}
+.heroCard .hsub{font-size:12px!important;margin:2px 0 0!important;text-align:left!important}
+.heroCard .count{display:contents!important}
+.heroCard .bigd{grid-area:n;display:flex!important;flex-direction:column;align-items:center;margin:0!important;line-height:1!important}
+.heroCard #dd{font-size:76px!important;line-height:.9!important;letter-spacing:-.05em}
+.heroCard #dl{font-size:13px!important;margin:2px 0 0!important}
+.heroCard .hms{grid-area:hms;font-size:26px!important;margin:0!important;text-align:left!important;align-self:start;letter-spacing:.02em}
+.heroCard .pct{display:none!important}
+.prg{padding:12px 16px!important;min-height:0!important}
+.prg .ph{font-size:15px!important}.prg .ph .ttl{font-size:15px!important}
+.prg .pb{font-size:13px!important;margin:4px 0 8px!important}
+.prg .ptrack{height:14px!important;padding:3px!important;border-radius:9px!important;background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(var(--tint,255,255,255),.2)!important}
+.prg .pfill{border-radius:6px!important;min-width:8px!important;box-shadow:0 0 10px rgba(255,255,255,.45)!important}
+.prg .plbl,.prg .pmid,.prg .pscale{display:none!important}
+.dots{padding:10px!important;gap:6px!important}
+.dot i{width:34px!important;height:34px!important;font-size:12px!important}
+.dot{font-size:11px!important}
+.rbx.cmp{padding:12px!important}
+.cprg{width:70px!important;height:70px!important}.cpava{width:58px!important;height:58px!important}
+.cpn{font-size:19px!important}.cpbt{margin-top:7px!important}.cpbtn{padding:7px 12px!important;font-size:13px!important}
+.sp>a{padding:5px 12px 5px 6px!important}.sp img{width:42px!important;height:42px!important}
+.sec>.label:first-child,.wrap>.label{margin-top:6px!important}
+@media(min-width:1000px){.wrap{display:flex!important;flex-direction:column!important;max-width:620px!important;margin-left:auto!important;margin-right:auto!important}.wrap>.cr2,.colL,.colR{display:contents!important}.wrap>*{grid-column:auto!important;grid-row:auto!important}.rbx.cmp{margin:7px!important}}
+</style>
 </body>
 </html>
