@@ -1356,5 +1356,19 @@ html[data-t=white] .heroCard,html[data-t=white] .prg,html[data-t=white] .rbx.cmp
 (function(){try{localStorage.setItem('tw_theme','white')}catch(e){}document.documentElement.dataset.t='white';})();
 </script>
 <style id="nosp">.sec-sp,.spsh{display:none!important}</style>
+<style id="rbxbadges">
+.cpbdg{display:inline-flex;align-items:center;gap:5px;margin:0 0 0 2px;vertical-align:middle;transform:translateY(-1px)}
+.cpbdg svg{width:19px;height:19px;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.18));animation:bdgIn .5s cubic-bezier(.2,.8,.2,1) both}
+.cpbdg svg:nth-child(2){animation-delay:.08s}
+@keyframes bdgIn{from{opacity:0;transform:scale(.6) translateY(3px)}to{opacity:1;transform:none}}
+</style>
+<script id="rbxbadgesjs">
+(function(){
+const SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 8.2V3" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.2h3.2M7.4 14.6h3.6M6.3 17h3.9" stroke="#3d7bff" stroke-width="1.5" stroke-linecap="round"/></svg>'+
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 18.2V8.4h5.2a2.6 2.6 0 0 1 0 5.2h-2.6v-2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function add(){const n=document.querySelector('#rbx .cpnm');if(!n)return false;if(!n.parentNode.querySelector('.cpbdg')){const s=document.createElement('span');s.className='cpbdg';s.innerHTML=SVG;n.after(s)}return true}
+if(!add()){let k=0;const t=setInterval(()=>{if(add()||++k>40)clearInterval(t)},250)}
+})();
+</script>
 </body>
 </html>
